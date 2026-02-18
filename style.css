@@ -1,0 +1,162 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--tg-theme-bg-color, #f0f2f5); /* Адаптация под тему Telegram */
+    color: var(--tg-theme-text-color, #000000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 500px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--tg-theme-text-color, #000);
+}
+
+/* Призовой фонд */
+.prize-pool {
+    display: flex;
+    justify-content: space-around;
+    background: var(--tg-theme-secondary-bg-color, #ffffff);
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.prize {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.prize-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.prize span {
+    font-weight: bold;
+    color: var(--tg-theme-hint-color, #777);
+}
+
+/* Колесо */
+.wheel-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 20px auto 40px;
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff6b6b 0deg 45deg,
+        #feca57 45deg 90deg,
+        #48dbfb 90deg 135deg,
+        #ff9ff3 135deg 180deg,
+        #ff6b6b 180deg 225deg,
+        #feca57 225deg 270deg,
+        #48dbfb 270deg 315deg,
+        #ff9ff3 315deg 360deg
+    );
+    border: 5px solid #333;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    transition: transform 3s cubic-bezier(0.25, 0.1, 0.15, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Секторы (эмодзи внутри) */
+.sector {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    left: 25%;
+    top: 0;
+    transform-origin: 50% 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+    box-sizing: border-box;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px black;
+}
+
+/* Позиции для 8 секторов */
+.sector-1 { transform: rotate(0deg) translateY(-50%); }
+.sector-2 { transform: rotate(45deg) translateY(-50%); }
+.sector-3 { transform: rotate(90deg) translateY(-50%); }
+.sector-4 { transform: rotate(135deg) translateY(-50%); }
+.sector-5 { transform: rotate(180deg) translateY(-50%); }
+.sector-6 { transform: rotate(225deg) translateY(-50%); }
+.sector-7 { transform: rotate(270deg) translateY(-50%); }
+.sector-8 { transform: rotate(315deg) translateY(-50%); }
+
+/* Стрелка */
+.arrow {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    z-index: 10;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.3));
+}
+
+/* Кнопка */
+.spin-button {
+    background: var(--tg-theme-button-color, #3390ec);
+    color: var(--tg-theme-button-text-color, #ffffff);
+    border: none;
+    border-radius: 12px;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: opacity 0.3s;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.spin-button:active {
+    opacity: 0.8;
+}
+
+.spin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Результат */
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 30px;
+    color: var(--tg-theme-text-color, #000);
+}

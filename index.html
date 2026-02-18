@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Колесо Фортуны</title>
+    <!-- Подключаем основной стиль Telegram (опционально) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎡 Колесо Фортуны</h1>
+        
+        <!-- Призовой фонд (NFT подарки) -->
+        <div class="prize-pool">
+            <div class="prize">
+                <img src="assets/bear.png" alt="Мишка" class="prize-icon">
+                <span>x3</span>
+            </div>
+            <div class="prize">
+                <img src="assets/heart.png" alt="Сердечко" class="prize-icon">
+                <span>x5</span>
+            </div>
+            <div class="prize">
+                <img src="assets/coin.png" alt="Монета" class="prize-icon">
+                <span>x100</span>
+            </div>
+        </div>
+
+        <!-- Контейнер с колесом -->
+        <div class="wheel-container">
+            <div class="wheel" id="wheel">
+                <!-- Секторы будут добавлены через JS, но для наглядности вставим пример -->
+                <div class="sector sector-1">🐻</div>
+                <div class="sector sector-2">❤️</div>
+                <div class="sector sector-3">🪙</div>
+                <div class="sector sector-4">🐻</div>
+                <div class="sector sector-5">❤️</div>
+                <div class="sector sector-6">🪙</div>
+                <div class="sector sector-7">🐻</div>
+                <div class="sector sector-8">❤️</div>
+            </div>
+            <img src="assets/arrow.png" alt="Стрелка" class="arrow" id="arrow">
+        </div>
+
+        <!-- Кнопка вращения -->
+        <button class="spin-button" id="spinBtn">Крутить!</button>
+
+        <!-- Сообщение о результате -->
+        <div class="result" id="resultMessage"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
